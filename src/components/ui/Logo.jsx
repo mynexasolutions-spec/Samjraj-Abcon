@@ -4,7 +4,7 @@ import { images } from "@/data/images";
 
 // Round badge logo (transparent corners, dark inside), so it needs no background box.
 // size: sm (mobile menu) | md (navbar, CTA) | lg (footer)
-const sizes = { sm: "h-14 w-14", md: "h-14 w-14 sm:h-16 sm:w-16 lg:h-[4.75rem] lg:w-[4.75rem]", lg: "h-28 w-28 sm:h-32 sm:w-32" };
+const sizes = { sm: "h-14 w-14", md: "h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] lg:h-20 lg:w-20", lg: "h-28 w-28 sm:h-32 sm:w-32" };
 
 export default function Logo({ size = "md", className = "" }) {
   const img = images.logo;
