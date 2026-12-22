@@ -4,7 +4,7 @@
 // iconInImage: the photo already has the blue icon badge, so the card does not add its own.
 export const images = {
   // round badge with its own dark background, so it works on light and dark sections alike
-  logo: { src: "/images/logo-v3.webp", alt: "Samraj AC Service" },
+  logo: { src: "/images/logo-v4.webp", alt: "Samraj AC Service" },
 
   // home hero background (left side is kept empty for the text)
   heroBanner: { src: "/images/hero-banner-hd.webp", alt: "Split AC blowing cool air" },

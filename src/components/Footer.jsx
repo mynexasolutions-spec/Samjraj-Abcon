@@ -136,7 +136,7 @@ export default function Footer() {
 
       <div className="relative border-t border-white/10">
         <p className="mx-auto max-w-[1360px] px-4 py-4 text-center text-xs text-brand-100/80 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} {site.name}. All Rights Reserved.
+          © {new Date().getFullYear()} Samraj Ac Service. All Rights Reserved.
         </p>
       </div>
     </footer>

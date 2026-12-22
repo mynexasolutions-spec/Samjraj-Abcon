@@ -31,7 +31,7 @@ export const businessJsonLd = {
   description: seo.description,
   telephone: [`+91${site.phone}`, `+91${site.phone2}`],
   email: site.email,
-  ...(baseUrl ? { url: baseUrl, image: `${baseUrl}/opengraph-image.jpg`, logo: `${baseUrl}/images/logo-v3.webp` } : {}),
+  ...(baseUrl ? { url: baseUrl, image: `${baseUrl}/opengraph-image.jpg`, logo: `${baseUrl}/images/logo-v4.webp` } : {}),
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
