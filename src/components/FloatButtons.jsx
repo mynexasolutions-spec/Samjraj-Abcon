@@ -1,11 +1,10 @@
 import { WhatsAppIcon } from "./ui/Icons";
-import { whatsappLink, messages } from "@/data/site";
+import { getWhatsappLink, getMessage } from "@/lib/site-utils";
 
-// WhatsApp button that stays in the bottom corner
-export default function FloatButtons() {
+export default function FloatButtons({ site }) {
   return (
     <a
-      href={whatsappLink(messages.book)}
+      href={getWhatsappLink(site, getMessage(site, "book"))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

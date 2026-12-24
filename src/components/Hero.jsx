@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, Award, BadgeCheck, CalendarCheck, Gauge, Phone, ShieldCheck, Snowflake, Tag } from "lucide-react";
-import { images } from "@/data/images";
-import { telLink, whatsappLink, messages } from "@/data/site";
+import { getTelLink, getWhatsappLink, getMessage } from "@/lib/site-utils";
 
 const trust = [
   { icon: BadgeCheck, lines: ["Verified", "Technicians"] },
@@ -10,7 +9,6 @@ const trust = [
   { icon: Tag, lines: ["Transparent", "Pricing"] },
 ];
 
-// floating snowflakes below the AC: position, size, delay
 const flakes = [
   { left: "57%", top: "68%", size: "h-5 w-5", delay: "0s" },
   { left: "69%", top: "61%", size: "h-7 w-7", delay: "1.2s" },
@@ -42,29 +40,29 @@ function Flakes({ items }) {
   ));
 }
 
-// Home hero.
-// Desktop: the banner photo fills the section (its left side is empty for the text).
-// Phones & tablets: everything (with the highlights card below, see app/page.jsx) fits one screen;
-// the AC picture takes whatever height is left.
-export default function Hero() {
-  const banner = images.heroBanner;
+export default function Hero({ banner, site }) {
+  if (!banner) return null;
+  const lines = (banner.title || "").split("\n");
+  const primaryHref = banner.primaryCtaHref || getWhatsappLink(site, getMessage(site, "book"));
+  const primaryExternal = /^https?:\/\//.test(primaryHref) || primaryHref.startsWith("/") === false;
+  const secondaryHref = banner.secondaryCtaHref || getTelLink(site);
 
   return (
     <section id="home" className="relative flex flex-col overflow-hidden max-lg:flex-1 lg:block lg:bg-[#e8f2fd]">
-      <Image
-        src={banner.src}
-        alt={banner.alt}
-        fill
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-        unoptimized
-        className="hidden object-cover object-right lg:block"
-      />
-      {/* light wash behind the text */}
+      {banner.image?.src && (
+        <Image
+          src={banner.image.src}
+          alt={banner.image.alt || banner.title}
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          unoptimized
+          className="hidden object-cover object-right lg:block"
+        />
+      )}
       <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-white/70 to-transparent lg:block" />
 
-      {/* snowflakes + leaves around the cool air (desktop) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
         <Flakes items={flakes} />
         <Leaf className="animate-float absolute h-6 w-10 -rotate-12" style={{ left: "50%", top: "62%", animationDelay: "0.4s" }} />
@@ -74,56 +72,62 @@ export default function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1360px] shrink-0 px-4 pt-3 sm:px-6 sm:pt-6 lg:flex lg:min-h-[700px] lg:items-center lg:px-8 lg:pb-44 lg:pt-10 xl:min-h-[730px]">
         <div className="relative z-10 lg:max-w-[620px]">
-          <p className="anim-rise inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-extrabold text-brand-950 shadow-card ring-1 ring-brand-100 sm:px-4 sm:py-2 sm:text-base">
-            <Award className="h-4 w-4 text-brand-600 sm:h-5 sm:w-5" aria-hidden="true" /> Professional &amp; Reliable
-          </p>
+          {banner.badge && (
+            <p className="anim-rise inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-extrabold text-brand-950 shadow-card ring-1 ring-brand-100 sm:px-4 sm:py-2 sm:text-base">
+              <Award className="h-4 w-4 text-brand-600 sm:h-5 sm:w-5" aria-hidden="true" /> {banner.badge}
+            </p>
+          )}
 
           <h1 className="anim-rise [--delay:0.1s] mt-2 font-heading text-[clamp(1.75rem,min(8.2vw,4.8svh),3rem)] font-black leading-[1.12] text-brand-950 sm:mt-4 lg:mt-5 lg:text-[3.1rem] lg:leading-[1.08] xl:text-[3.5rem]">
-            AC Service,
-            <br />
-            Repair &amp; Installation
-            <br />
-            in{" "}
-            <span className="relative inline-block text-brand-600">
-              Mumbai
-              <svg viewBox="0 0 240 18" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full sm:-bottom-2 sm:h-4" aria-hidden="true">
-                <path d="M4 14C60 5 150 2 236 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-            </span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {line}
+                {i < lines.length - 1 && <br />}
+                {i === lines.length - 1 && " "}
+              </span>
+            ))}
+            {banner.highlight && (
+              <span className="relative inline-block text-brand-600">
+                {banner.highlight}
+                <svg viewBox="0 0 240 18" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full sm:-bottom-2 sm:h-4" aria-hidden="true">
+                  <path d="M4 14C60 5 150 2 236 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            )}
           </h1>
 
-          <p className="anim-rise [--delay:0.25s] mt-3 max-w-md text-[0.95rem] leading-snug text-ink/85 sm:mt-5 sm:text-lg lg:mt-6 lg:leading-normal">
-            All Brand AC Service at Your Doorstep –<br className="hidden lg:block" /> Fast, Affordable &amp; Trusted.
-          </p>
+          {banner.description && (
+            <p className="anim-rise [--delay:0.25s] mt-3 max-w-md text-[0.95rem] leading-snug text-ink/85 sm:mt-5 sm:text-lg lg:mt-6 lg:leading-normal">
+              {banner.description}
+            </p>
+          )}
 
           <div className="anim-rise [--delay:0.4s] mt-3 flex items-stretch gap-2.5 sm:mt-6 sm:gap-4 lg:mt-7">
             <a
-              href={whatsappLink(messages.book)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={primaryHref}
+              {...(primaryExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="shine group inline-flex flex-[1.35] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-700 to-brand-500 px-3 py-2.5 text-[0.92rem] font-extrabold text-white shadow-[0_14px_30px_-10px_rgb(18_87_207/0.8)] transition hover:brightness-110 sm:flex-none sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
             >
               <CalendarCheck className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-              Book AC Service
+              {banner.primaryCtaLabel || "Book AC Service"}
               <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1 max-[399px]:hidden" aria-hidden="true" />
             </a>
             <a
-              href={telLink}
+              href={secondaryHref}
               className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand-600 bg-white px-3 py-2 text-[0.92rem] font-extrabold text-brand-950 transition hover:bg-brand-50 sm:flex-none sm:gap-2.5 sm:px-8 sm:py-3 sm:text-base"
             >
-              <Phone className="h-4 w-4 text-brand-600 sm:h-5 sm:w-5" fill="currentColor" aria-hidden="true" /> Call Now
+              <Phone className="h-4 w-4 text-brand-600 sm:h-5 sm:w-5" fill="currentColor" aria-hidden="true" /> {banner.secondaryCtaLabel || "Call Now"}
             </a>
           </div>
 
-          {/* trust points (desktop: under the buttons) */}
           <ul className="anim-rise [--delay:0.5s] mt-8 hidden w-max items-center lg:flex">
-            {trust.map(({ icon: Icon, lines }, i) => (
-              <li key={lines[0]} className={`flex items-center gap-2.5 px-3 xl:px-4 ${i === 0 ? "pl-0 xl:pl-0" : "border-l border-brand-200"}`}>
+            {trust.map(({ icon: Icon, lines: l }, i) => (
+              <li key={l[0]} className={`flex items-center gap-2.5 px-3 xl:px-4 ${i === 0 ? "pl-0 xl:pl-0" : "border-l border-brand-200"}`}>
                 <Icon className="h-7 w-7 shrink-0 text-brand-600 xl:h-8 xl:w-8" strokeWidth={1.8} aria-hidden="true" />
                 <span className="whitespace-nowrap text-sm font-semibold leading-tight text-ink/90">
-                  {lines[0]}
+                  {l[0]}
                   <br />
-                  {lines[1]}
+                  {l[1]}
                 </span>
               </li>
             ))}
@@ -131,9 +135,19 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* phones & tablets: AC picture fills the free height */}
       <div className="relative min-h-[8rem] flex-1 lg:hidden">
-        <Image src="/images/hero-mobile.webp" alt={banner.alt} fill sizes="100vw" loading="eager" fetchPriority="high" unoptimized className="object-contain object-center" />
+        {(banner.mobileImage?.src || banner.image?.src) && (
+          <Image
+            src={banner.mobileImage?.src || banner.image?.src}
+            alt={banner.mobileImage?.alt || banner.image?.alt || banner.title}
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            unoptimized
+            className="object-contain object-center"
+          />
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <Flakes items={mobileFlakes} />
           <Leaf className="animate-float absolute h-4 w-7 -rotate-12" style={{ left: "7%", top: "62%", animationDelay: "0.4s" }} />
@@ -142,15 +156,14 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* phones & tablets: trust points in one row */}
       <ul className="relative grid shrink-0 grid-cols-4 rounded-t-[1.75rem] bg-white/75 px-1 py-2 backdrop-blur lg:hidden">
-        {trust.map(({ icon: Icon, lines }, i) => (
-          <li key={lines[0]} className={`flex flex-col items-center gap-1 px-0.5 text-center ${i === 0 ? "" : "border-l border-brand-200"}`}>
+        {trust.map(({ icon: Icon, lines: l }, i) => (
+          <li key={l[0]} className={`flex flex-col items-center gap-1 px-0.5 text-center ${i === 0 ? "" : "border-l border-brand-200"}`}>
             <Icon className="h-6 w-6 shrink-0 text-brand-600" strokeWidth={1.8} aria-hidden="true" />
             <span className="text-[0.74rem] font-bold leading-tight text-ink/90 sm:text-sm">
-              {lines[0]}
+              {l[0]}
               <br />
-              {lines[1]}
+              {l[1]}
             </span>
           </li>
         ))}

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { icons } from "./ui/Icons";
-import { amcPerks } from "@/data/content";
-import { whatsappLink, messages } from "@/data/site";
+import { getWhatsappLink, getMessage } from "@/lib/site-utils";
 
-export default function AmcBanner() {
+export default function AmcBanner({ perks = [], section, site }) {
   return (
     <section id="amc" className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
       <div data-reveal="zoom" className="relative mx-auto grid items-center gap-8 overflow-hidden rounded-[28px] bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 px-6 py-8 text-white shadow-[0_30px_60px_-25px_rgb(10_42_107/0.7)] sm:px-10 lg:grid-cols-[1.15fr_auto_1fr] lg:gap-10 lg:py-10">
@@ -17,12 +16,12 @@ export default function AmcBanner() {
           </span>
           <div>
             <h2 className="font-heading text-2xl font-extrabold leading-tight sm:text-3xl">
-              Annual Maintenance
+              {section?.title || "Annual Maintenance"}
               <br />
-              Contract <span className="text-brand-300">(AMC)</span>
+              {section?.highlight || "Contract (AMC)"}
             </h2>
             <p className="mt-3 max-w-sm text-sm text-brand-100">
-              Keep your AC in top condition all year round with our affordable AMC plans.
+              {section?.subtitle || "Keep your AC in top condition all year round with our affordable AMC plans."}
             </p>
           </div>
         </div>
@@ -31,22 +30,22 @@ export default function AmcBanner() {
 
         <div className="relative flex flex-col items-center gap-6">
           <ul className="flex w-full max-w-sm justify-around gap-4">
-            {amcPerks.map(({ icon, label }) => {
-              const Icon = icons[icon];
+            {perks.map((p) => {
+              const Icon = icons[p.icon] || icons.gear;
               return (
-                <li key={icon} className="flex flex-col items-center text-center">
+                <li key={p.id || p.label?.join("-")} className="flex flex-col items-center text-center">
                   <Icon className="h-8 w-8" aria-hidden="true" />
                   <p className="mt-2 text-sm leading-tight text-brand-100">
-                    {label[0]}
+                    {p.label?.[0]}
                     <br />
-                    {label[1]}
+                    {p.label?.[1]}
                   </p>
                 </li>
               );
             })}
           </ul>
           <a
-            href={whatsappLink(messages.amc)}
+            href={getWhatsappLink(site, getMessage(site, "amc"))}
             target="_blank"
             rel="noopener noreferrer"
             className="shine group inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 text-base font-extrabold text-brand-800 shadow-lg transition hover:-translate-y-0.5"

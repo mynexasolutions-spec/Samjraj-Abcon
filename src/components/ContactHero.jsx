@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, ChevronRight, Headset, Home, MapPin, Phone, ShieldCheck, Zap } from "lucide-react";
-import { telLink, whatsappLink, messages } from "@/data/site";
+import { getHeroBanner, getSiteConfig } from "@/lib/queries";
+import { getTelLink, getWhatsappLink, getMessage } from "@/lib/site-utils";
 
 const trust = [
   { icon: Zap, lines: ["Quick", "Response"] },
@@ -9,13 +10,16 @@ const trust = [
   { icon: MapPin, lines: ["Local Service", "Bandra West & Nearby"] },
 ];
 
-// Hero of the /contact page: text on the left, technician photo in a curved frame on the right.
-export default function ContactHero() {
+export default async function ContactHero() {
+  const [banner, site] = await Promise.all([getHeroBanner("contact"), getSiteConfig()]);
+  const image = banner?.image?.src || "/images/pages/contact-technician-v2.webp";
+  const alt = banner?.image?.alt || "Samraj AC Service technician ringing a doorbell for an AC service visit";
+  const lines = (banner?.title || "Contact").split("\n");
+
   return (
-    <section className="relative overflow-hidden max-lg:flex max-lg:h-[calc(100svh-69px)] max-lg:min-h-[36rem] max-lg:flex-col bg-[radial-gradient(ellipse_at_75%_20%,#ffffff_0%,#eaf3ff_50%,#d6e8fd_100%)]">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_75%_20%,#ffffff_0%,#eaf3ff_50%,#d6e8fd_100%)] max-lg:flex max-lg:h-[calc(100svh-69px)] max-lg:min-h-[36rem] max-lg:flex-col">
       <span aria-hidden="true" className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/70 blur-3xl" />
 
-      {/* blue wave along the bottom */}
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-12 lg:h-32">
         <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="h-full w-full">
           <path d="M0 90C300 30 700 150 1100 100 1280 78 1380 60 1440 70V160H0Z" fill="#cfe4fd" opacity=".6" />
@@ -24,92 +28,83 @@ export default function ContactHero() {
         </svg>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] grid-cols-[minmax(0,1fr)] flex-col justify-center px-4 py-3 max-lg:min-h-0 max-lg:flex-1 sm:px-6 lg:grid lg:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-6 lg:px-8 lg:pb-36 lg:pt-12">
+      <div className="relative mx-auto flex w-full max-w-[1360px] grid-cols-[minmax(0,1fr)] flex-col justify-center px-4 py-3 max-lg:min-h-0 max-lg:flex-1 sm:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-6 lg:px-8 lg:pb-36 lg:pt-12">
         <div className="contents lg:relative lg:z-10 lg:block">
           <nav aria-label="Breadcrumb" className="anim-rise">
             <ol className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-card ring-1 ring-brand-100">
               <li className="flex items-center gap-1.5">
                 <Home className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                <Link href="/" className="transition hover:text-brand-700">
-                  Home
-                </Link>
+                <Link href="/" className="transition hover:text-brand-700">Home</Link>
               </li>
               <li className="flex items-center gap-1.5">
                 <ChevronRight className="h-4 w-4 text-brand-400" aria-hidden="true" />
-                <span aria-current="page" className="text-brand-800">
-                  Contact
-                </span>
+                <span aria-current="page" className="text-brand-800">Contact</span>
               </li>
             </ol>
           </nav>
 
-          <p className="anim-rise [--delay:0.05s] mt-2 inline-flex items-center gap-2 self-start rounded-full bg-brand-100 px-3.5 py-1.5 lg:mt-4 lg:px-4 lg:py-2 whitespace-nowrap text-[0.85rem] lg:text-sm font-extrabold text-brand-900 shadow-card ring-1 ring-brand-200">
-            <Headset className="h-5 w-5 text-brand-600" aria-hidden="true" /> We&apos;re Here to Help
+          <p className="anim-rise [--delay:0.05s] mt-2 inline-flex items-center gap-2 self-start whitespace-nowrap rounded-full bg-brand-100 px-3.5 py-1.5 text-[0.85rem] font-extrabold text-brand-900 shadow-card ring-1 ring-brand-200 lg:mt-4 lg:px-4 lg:py-2 lg:text-sm">
+            <Headset className="h-5 w-5 text-brand-600" aria-hidden="true" /> {banner?.badge || "We're Here to Help"}
           </p>
 
           <h1 className="anim-rise [--delay:0.1s] mt-2 font-heading text-[clamp(1.75rem,min(9vw,4.8svh),3rem)] font-black leading-[1.1] text-brand-950 lg:mt-4 lg:text-[4.2rem]">
-            Contact{" "}
-            <span className="relative inline-block text-brand-600">
-              Us
-              <svg viewBox="0 0 120 18" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full" aria-hidden="true">
-                <path d="M3 13C30 4 80 2 117 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-              <svg viewBox="0 0 30 30" className="absolute -right-6 -top-3 h-7 w-7 text-brand-500" aria-hidden="true">
-                <path d="M4 26 12 17M13 12 17 3M20 17 28 14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-              </svg>
-            </span>
+            {lines.map((line, i) => (
+              <span key={i}>
+                {line}
+                {i < lines.length - 1 && <br />}
+                {i === lines.length - 1 && " "}
+              </span>
+            ))}
+            {banner?.highlight && (
+              <span className="relative inline-block text-brand-600">
+                {banner.highlight}
+                <svg viewBox="0 0 120 18" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full" aria-hidden="true">
+                  <path d="M3 13C30 4 80 2 117 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            )}
           </h1>
 
           <p className="anim-rise [--delay:0.2s] mt-2.5 max-w-lg text-[0.95rem] leading-snug text-ink/85 sm:text-lg lg:mt-6 lg:leading-normal">
-            Call, WhatsApp or email us — a technician can reach your doorstep the same day in Bandra West and nearby areas.
+            {banner?.description || "Call, WhatsApp or email us — a technician can reach your doorstep the same day in Bandra West and nearby areas."}
           </p>
 
           <div className="anim-rise [--delay:0.3s] mt-3 flex gap-2.5 sm:gap-4 lg:mt-7">
             <a
-              href={whatsappLink(messages.book)}
+              href={getWhatsappLink(site, getMessage(site, "book"))}
               target="_blank"
               rel="noopener noreferrer"
-              className="shine inline-flex flex-[1.35] whitespace-nowrap sm:flex-none items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-gradient-to-r from-brand-700 to-brand-500 px-3 sm:px-8 py-2.5 sm:py-3.5 text-[0.92rem] sm:text-base font-extrabold text-white shadow-[0_14px_30px_-10px_rgb(18_87_207/0.8)] transition hover:brightness-110"
+              className="shine inline-flex flex-[1.35] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-brand-700 to-brand-500 px-3 py-2.5 text-[0.92rem] font-extrabold text-white shadow-[0_14px_30px_-10px_rgb(18_87_207/0.8)] transition hover:brightness-110 sm:flex-none sm:gap-2.5 sm:px-8 sm:py-3.5 sm:text-base"
             >
-              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book Now
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> {banner?.primaryCtaLabel || "Book Now"}
             </a>
             <a
-              href={telLink}
-              className="inline-flex flex-1 whitespace-nowrap sm:flex-none items-center justify-center gap-2 sm:gap-2.5 rounded-full border-2 border-brand-600 bg-white px-3 sm:px-8 py-2 sm:py-3 text-[0.92rem] sm:text-base font-extrabold text-brand-950 transition hover:bg-brand-50"
+              href={getTelLink(site)}
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-brand-600 bg-white px-3 py-2 text-[0.92rem] font-extrabold text-brand-950 transition hover:bg-brand-50 sm:flex-none sm:gap-2.5 sm:px-8 sm:py-3 sm:text-base"
             >
               <Phone className="h-5 w-5 text-brand-600" fill="currentColor" aria-hidden="true" /> Call Now
             </a>
           </div>
 
           <ul className="anim-rise [--delay:0.4s] relative mt-2 grid auto-cols-fr grid-flow-col rounded-2xl bg-white/90 px-1 py-2 shadow-card ring-1 ring-brand-100 backdrop-blur max-lg:order-2 lg:mt-8 lg:flex lg:w-max lg:items-center lg:rounded-full lg:px-5 lg:py-3">
-            {trust.map(({ icon: Icon, lines }, i) => (
-              <li key={lines[0]} className={`flex flex-col items-center gap-1 px-0.5 text-center lg:flex-row lg:gap-3 lg:px-4 lg:text-left ${i === 0 ? "lg:pl-0" : "border-l border-brand-200"}`}>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-600 lg:h-11 lg:w-11 shadow-card ring-1 ring-brand-100">
+            {trust.map(({ icon: Icon, lines: l }, i) => (
+              <li key={l[0]} className={`flex flex-col items-center gap-1 px-0.5 text-center lg:flex-row lg:gap-3 lg:px-4 lg:text-left ${i === 0 ? "lg:pl-0" : "border-l border-brand-200"}`}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-600 shadow-card ring-1 ring-brand-100 lg:h-11 lg:w-11">
                   <Icon className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
                 </span>
                 <span className="text-[0.74rem] font-semibold leading-tight text-ink/90 sm:text-sm">
-                  <span className="font-extrabold">{lines[0]}</span>
+                  <span className="font-extrabold">{l[0]}</span>
                   <br />
-                  {lines[1]}
+                  {l[1]}
                 </span>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* technician photo in a curved frame with a blue arc behind it */}
         <div className="anim-pop [--delay:0.25s] relative mx-auto w-full max-w-[640px] max-lg:order-1 max-lg:mt-3 max-lg:flex max-lg:min-h-[9rem] max-lg:flex-col lg:max-w-none">
-          <div className="relative aspect-[3/2] max-lg:min-h-0 overflow-hidden shadow-[0_30px_60px_-25px_rgb(10_42_107/0.55)] ring-1 ring-brand-100 rounded-3xl">
-            <Image
-              src="/images/pages/contact-technician-v2.webp"
-              alt="Samraj AC Service technician ringing a doorbell for an AC service visit"
-              fill
-              sizes="(max-width: 1024px) 100vw, 700px"
-              loading="eager"
-              fetchPriority="high"
-              quality={90}
-              className="object-cover object-center"
-            />
+          <div className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-[0_30px_60px_-25px_rgb(10_42_107/0.55)] ring-1 ring-brand-100 max-lg:min-h-0">
+            <Image src={image} alt={alt} fill sizes="(max-width: 1024px) 100vw, 700px" loading="eager" fetchPriority="high" quality={90} className="object-cover object-center" />
           </div>
         </div>
       </div>

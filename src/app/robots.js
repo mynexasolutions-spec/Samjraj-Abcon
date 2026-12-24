@@ -1,8 +1,16 @@
-import { baseUrl } from "@/data/seo";
+import { getSiteConfig } from "@/lib/queries";
+import { siteUrl } from "@/lib/seo";
 
-export default function robots() {
+export default async function robots() {
+  const site = await getSiteConfig();
+  const base = siteUrl(site);
   return {
-    rules: { userAgent: "*", allow: "/" },
-    ...(baseUrl ? { host: baseUrl, sitemap: `${baseUrl}/sitemap.xml` } : {}),
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/api/"],
+    },
+    host: base,
+    sitemap: `${base}/sitemap.xml`,
   };
 }

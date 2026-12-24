@@ -8,7 +8,14 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
-  images: { qualities: [75, 90] }, // Next 16 only allows the qualities listed here
+  images: {
+    qualities: [75, 90],
+    remotePatterns: [
+      { protocol: "https", hostname: "ik.imagekit.io" },
+      { protocol: "https", hostname: "*.imagekit.io" },
+      { protocol: "https", hostname: "*.supabase.co" },
+    ],
+  }, // Next 16 only allows the qualities listed here
   // search engines should see one address: samrajacservice.com -> www.samrajacservice.com
   // (keep "www" as the primary domain at the host too, otherwise the two redirects would loop)
   async redirects() {

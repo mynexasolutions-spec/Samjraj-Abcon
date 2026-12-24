@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { ChevronRight, MapPin, Phone } from "lucide-react";
+import { ChevronRight, Globe, MapPin, Phone } from "lucide-react";
 import Logo from "./ui/Logo";
 import SmartImage from "./ui/SmartImage";
-import { FacebookIcon, GoogleIcon } from "./ui/Icons";
+import { FacebookIcon, GoogleIcon, InstagramIcon, YoutubeIcon } from "./ui/Icons";
 import { images } from "@/data/images";
-import { navLinks, site, phones } from "@/data/site";
-import { services } from "@/data/services";
+import { navLinks, getPhones } from "@/lib/site-utils";
 
-// Simple Mumbai skyline (Gateway of India + towers), used until a skyline image is added
 function Skyline({ className = "" }) {
   return (
     <svg viewBox="0 0 320 120" fill="none" stroke="currentColor" strokeWidth="1.4" className={className} aria-hidden="true">
@@ -34,16 +32,32 @@ function Heading({ children }) {
   return <h3 className="font-heading text-lg font-extrabold text-white">{children}</h3>;
 }
 
-export default function Footer() {
+function SocialIcon({ icon }) {
+  const name = (icon || "").toLowerCase();
+  if (name.includes("facebook")) return <FacebookIcon className="h-5 w-5" />;
+  if (name.includes("google")) return <GoogleIcon className="h-5 w-5" />;
+  if (name.includes("instagram")) return <InstagramIcon className="h-5 w-5" />;
+  if (name.includes("youtube")) return <YoutubeIcon className="h-5 w-5" />;
+  return <Globe className="h-5 w-5" />;
+}
+
+const socialStyles = {
+  facebook: "bg-[#1877f2] text-white",
+  google: "bg-white text-ink",
+  instagram: "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white",
+  youtube: "bg-[#ff0000] text-white",
+};
+
+export default function Footer({ site, services = [] }) {
+  const phones = getPhones(site);
   return (
     <footer className="relative mt-6 overflow-hidden bg-gradient-to-br from-brand-900 via-brand-950 to-[#061c4d] text-brand-100">
       <span aria-hidden="true" className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl" />
 
-      {/* top: logo | quick links | services (2 columns) | contact */}
       <div className="relative mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-10 px-4 pb-10 pt-12 sm:px-6 sm:pt-14 lg:grid-cols-[auto_auto_minmax(0,1fr)_auto] lg:gap-x-10 lg:px-8 xl:gap-x-16">
         <div className="col-span-2 flex justify-center lg:col-span-1 lg:items-start">
           <div className="rounded-full shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-2 ring-white/25">
-            <Logo size="lg" />
+            <Logo size="lg" logo={site.logo} />
           </div>
         </div>
 
@@ -61,7 +75,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* last on phones, so quick links and contact sit side by side */}
         <div className="order-last col-span-2 lg:order-none lg:col-span-1">
           <Heading>Our Services</Heading>
           <ul className="mt-4 columns-2 gap-x-6 text-sm [&>li]:mb-2.5 [&>li]:break-inside-avoid">
@@ -87,41 +100,38 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <div className="mt-5 flex gap-3">
-            <a
-              href={site.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Samraj AC Service on Facebook"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1877f2] text-white transition hover:scale-110"
-            >
-              <FacebookIcon className="h-5 w-5" />
-            </a>
-            <a
-              href={site.googleUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Samraj AC Service on Google"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:scale-110"
-            >
-              <GoogleIcon className="h-5 w-5" />
-            </a>
-          </div>
+          {site.socials?.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {site.socials.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${site.name} on ${s.label}`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition hover:scale-110 ${socialStyles[s.icon] || "bg-white/15 text-white"}`}
+                >
+                  <SocialIcon icon={s.icon} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* bottom: service areas | skyline */}
       <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-end gap-8 border-t border-white/15 py-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="self-center">
             <Heading>Service Areas</Heading>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {[site.address.area, ...site.nearbyAreas, "& Nearby Areas, Mumbai"].map((area) => (
+              {[site.address?.area, ...(site.nearbyAreas || []), "& Nearby Areas, Mumbai"].filter(Boolean).map((area) => (
                 <li key={area} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15">
                   <MapPin className="h-3.5 w-3.5 text-brand-300" aria-hidden="true" /> {area}
                 </li>
               ))}
             </ul>
+            {site.footer?.tagline && <p className="mt-4 text-sm text-brand-100/90">{site.footer.tagline}</p>}
+            {site.footer?.disclaimer && <p className="mt-2 max-w-2xl text-xs leading-relaxed text-brand-100/70">{site.footer.disclaimer}</p>}
           </div>
 
           <div className="relative hidden h-32 lg:block">
@@ -136,7 +146,7 @@ export default function Footer() {
 
       <div className="relative border-t border-white/10">
         <p className="mx-auto max-w-[1360px] px-4 py-4 text-center text-xs text-brand-100/80 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} Samraj Ac Service. All Rights Reserved.
+          © {new Date().getFullYear()} {site.footer?.copyright || site.name}. All Rights Reserved.
         </p>
       </div>
     </footer>

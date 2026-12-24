@@ -3,24 +3,28 @@ import { Check } from "lucide-react";
 import SectionTitle from "./ui/SectionTitle";
 import SmartImage from "./ui/SmartImage";
 import { icons } from "./ui/Icons";
-import { services } from "@/data/services";
-import { images } from "@/data/images";
 
-// Grid of services; each card opens /services/<slug>. `heading` = false hides the title (used on /services).
-// `exclude` (a service page) shows the next six services after that one instead of all of them.
-export default function Services({ heading = true, exclude }) {
+export default function Services({
+  services = [],
+  heading = true,
+  exclude,
+  title = "Our AC",
+  highlight = "Services",
+  subtitle = "Complete AC Solutions for Homes, Offices and Shops.",
+  eyebrow,
+}) {
+  if (!services.length) return null;
   const at = services.findIndex((s) => s.slug === exclude);
   const list = at < 0 ? services : [...services.slice(at + 1), ...services.slice(0, at)].slice(0, 6);
   return (
     <section id="services" className="mx-auto max-w-[1360px] px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
-      {heading && (
-        <SectionTitle title="Our AC" highlight="Services" subtitle="Complete AC Solutions for Homes, Offices and Shops." />
-      )}
+      {heading && <SectionTitle eyebrow={eyebrow} title={title} highlight={highlight} subtitle={subtitle} />}
 
       <ul className={`mx-auto grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 ${heading ? "mt-8 sm:mt-10" : ""}`}>
-        {list.map(({ slug, card, icon, title, short, includes }, i) => {
-          const Icon = icons[icon];
-          const image = images[card];
+        {list.map(({ id, slug, cardImage, icon, title: name, short, includes }, i) => {
+          const Icon = icons[icon] || icons.tools;
+          const image = cardImage || { src: "", alt: name };
+          const num = services.findIndex((s) => s.slug === slug) + 1;
           return (
             <li key={slug} data-reveal="up" data-delay={(i % 3) * 130}>
               <Link
@@ -35,7 +39,7 @@ export default function Services({ heading = true, exclude }) {
                   />
                   <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-950/25 to-transparent" />
                   <span className="absolute right-3 top-3 rounded-full bg-white/95 px-2.5 py-1 font-heading text-xs font-black tracking-wider text-brand-700 shadow-md">
-                    {String(services.findIndex((s) => s.slug === slug) + 1).padStart(2, "0")}
+                    {String(num).padStart(2, "0")}
                   </span>
                 </div>
 
@@ -45,11 +49,11 @@ export default function Services({ heading = true, exclude }) {
                       <Icon className="h-7 w-7" aria-hidden="true" />
                     </span>
                   )}
-                  <h3 className="font-heading text-xl font-black leading-tight text-ink">{title}</h3>
+                  <h3 className="font-heading text-xl font-black leading-tight text-ink">{name}</h3>
                   <p className="mt-1.5 text-base leading-snug text-muted">{short}</p>
 
                   <ul className="mt-4 space-y-2.5 border-t border-brand-100 pt-4">
-                    {includes.slice(0, 2).map((item) => (
+                    {(includes || []).slice(0, 2).map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-base font-semibold leading-snug text-ink/90">
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                           <Check className="h-3.5 w-3.5" strokeWidth={3.5} aria-hidden="true" />

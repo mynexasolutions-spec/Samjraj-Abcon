@@ -7,16 +7,16 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import Logo from "./ui/Logo";
 import Sidebar from "./ui/Sidebar";
-import { services } from "@/data/services";
-import { images } from "@/data/images";
-import { navLinks, site, telLink, phones, isActive } from "@/data/site";
+import { navLinks, isActive, getPhones, getTelLink } from "@/lib/site-utils";
 
 // Full-width bar stuck to the top: logo | links in a soft tray (active = blue pill) | call button
-export default function Navbar() {
+export default function Navbar({ site, services = [] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = useCallback(() => setOpen(false), []);
-  const [dropdown, setDropdown] = useState(false); // Services dropdown (desktop)
+  const [dropdown, setDropdown] = useState(false);
+  const phones = getPhones(site);
+  const telLink = getTelLink(site);
 
   return (
     <>
@@ -25,7 +25,7 @@ export default function Navbar() {
           aria-label="Main"
           className="mx-auto flex max-w-[1360px] items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-8"
         >
-          <Logo />
+          <Logo logo={site.logo} />
 
           <ul className="hidden items-center gap-1 rounded-full bg-brand-50/80 p-1 ring-1 ring-brand-100 lg:flex">
             {navLinks.map((l) => {
@@ -46,9 +46,7 @@ export default function Navbar() {
                 );
               }
 
-              // Services: link + dropdown panel listing every service
               return (
-                // not `relative`: the wide panel is positioned against the header, so it stays centred on screen
                 <li
                   key={l.href}
                   onMouseEnter={() => setDropdown(true)}
@@ -72,32 +70,31 @@ export default function Navbar() {
                   >
                     <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgb(10_42_107/0.45)] ring-1 ring-brand-100">
                       <ul className="grid max-h-[calc(100dvh-11rem)] grid-cols-3 gap-1 overflow-y-auto p-3">
-                        {services.map((sv) => {
-                          const photo = images[sv.card];
-                          return (
-                            <li key={sv.slug}>
-                              <Link
-                                href={`/services/${sv.slug}`}
-                                onClick={() => setDropdown(false)}
-                                className="group flex h-full items-center gap-3 rounded-xl p-2 transition hover:bg-brand-50"
-                              >
-                                <span className="relative block h-[3.25rem] w-[4.25rem] shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:ring-brand-400">
+                        {services.map((sv) => (
+                          <li key={sv.slug}>
+                            <Link
+                              href={`/services/${sv.slug}`}
+                              onClick={() => setDropdown(false)}
+                              className="group flex h-full items-center gap-3 rounded-xl p-2 transition hover:bg-brand-50"
+                            >
+                              <span className="relative block h-[3.25rem] w-[4.25rem] shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:ring-brand-400">
+                                {sv.cardImage?.src && (
                                   <Image
-                                    src={photo.src}
+                                    src={sv.cardImage.src}
                                     alt=""
                                     fill
                                     sizes="68px"
                                     className="object-cover transition duration-500 group-hover:scale-110"
                                   />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block font-heading text-sm font-extrabold leading-tight text-ink">{sv.title}</span>
-                                  <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{sv.short}</span>
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
+                                )}
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block font-heading text-sm font-extrabold leading-tight text-ink">{sv.title}</span>
+                                <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{sv.short}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
                       </ul>
                       <div className="flex items-center justify-between gap-4 border-t border-brand-100 bg-brand-50/70 px-5 py-3">
                         <Link href="/services" onClick={() => setDropdown(false)} className="text-sm font-extrabold text-brand-700 hover:text-brand-900">
@@ -148,8 +145,7 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* outside the header: its blur would trap a fixed panel inside it */}
-      <Sidebar open={open} pathname={pathname} onClose={close} />
+      <Sidebar open={open} pathname={pathname} onClose={close} site={site} services={services} />
     </>
   );
 }

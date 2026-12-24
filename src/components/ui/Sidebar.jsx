@@ -2,23 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { X, Home, Wrench, CalendarCheck, HelpCircle, Phone, Mail, ChevronRight, ChevronDown, Info } from "lucide-react";
+import { X, Home, Wrench, CalendarCheck, HelpCircle, Phone, Mail, ChevronRight, ChevronDown, Info, ImageIcon, BookOpen } from "lucide-react";
 import Logo from "./Logo";
 import { WhatsAppIcon, icons } from "./Icons";
-import { services } from "@/data/services";
-import { navLinks, site, phones, whatsappLink, messages, isActive } from "@/data/site";
+import { navLinks, isActive, getPhones, getWhatsappLink, getMessage } from "@/lib/site-utils";
 
 const linkIcons = {
   "/": Home,
   "/services": Wrench,
   "/amc-plans": CalendarCheck,
   "/about": Info,
+  "/gallery": ImageIcon,
+  "/blog": BookOpen,
   "/faqs": HelpCircle,
   "/contact": Phone,
 };
 
 // Slide-in menu for phones and tablets
-export default function Sidebar({ open, pathname, onClose }) {
+export default function Sidebar({ open, pathname, onClose, site, services = [] }) {
   const closeButton = useRef(null);
   const [servicesOpen, setServicesOpen] = useState(false);
 
@@ -63,7 +64,7 @@ export default function Sidebar({ open, pathname, onClose }) {
         <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-tl-[32px] bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-5">
           <span aria-hidden="true" className="absolute -right-10 -top-14 h-40 w-40 rounded-full bg-brand-400/30 blur-2xl" />
           <div className="relative min-w-0 rounded-full shadow-[0_10px_24px_-10px_rgb(0_0_0/0.6)] ring-2 ring-white/30" onClick={onClose}>
-            <Logo size="sm" />
+            <Logo size="sm" logo={site.logo} />
           </div>
           <button
             ref={closeButton}
@@ -153,7 +154,7 @@ export default function Sidebar({ open, pathname, onClose }) {
         </ul>
 
         <div className="mt-auto space-y-3 border-t border-brand-100 px-4 py-5">
-          {phones.map(({ number, href }) => (
+          {getPhones(site).map(({ number, href }) => (
             <a
               key={number}
               href={href}
@@ -164,7 +165,7 @@ export default function Sidebar({ open, pathname, onClose }) {
             </a>
           ))}
           <a
-            href={whatsappLink(messages.book)}
+            href={getWhatsappLink(site, getMessage(site, "book"))}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
