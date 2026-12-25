@@ -4,6 +4,7 @@ const bool = (name, label, extra = {}) => f(name, label, "boolean", { default: t
 const num = (name, label, extra = {}) => f(name, label, "number", { default: 0, ...extra });
 const sortField = num("sort_order", "Sort order", { help: "Lower numbers appear first." });
 const activeField = bool("is_active", "Active / visible on site");
+const newestAdminOrder = { column: "created_at", ascending: false };
 
 export const ICON_OPTIONS = opts(
   { value: "zap", label: "Lightning (zap)" },
@@ -167,6 +168,7 @@ export const ENTITIES = {
     singular: "Hero Banner",
     description: "Headlines, images and buttons for each page hero. The first active banner for a placement is used.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "image_url", label: "", type: "image" },
@@ -237,6 +239,7 @@ export const ENTITIES = {
     singular: "Service",
     description: "Service pages: titles, descriptions, images, what's included, warning signs and SEO.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "card_image_url", label: "", type: "image" },
@@ -358,6 +361,7 @@ export const ENTITIES = {
     singular: "Blog Category",
     description: "Categories used to group articles on the blog.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "name", label: "Category" },
@@ -416,6 +420,7 @@ export const ENTITIES = {
     singular: "Testimonial",
     description: "Customer reviews shown on the homepage when published.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "image_url", label: "", type: "image" },
@@ -540,6 +545,7 @@ export const ENTITIES = {
     singular: "Highlight",
     description: "Small trust chips under the homepage hero.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "title", label: "Title" },
@@ -564,6 +570,7 @@ export const ENTITIES = {
     singular: "Brand",
     description: "AC brand logos shown on the homepage and services page.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "logo_url", label: "", type: "image" },
@@ -590,6 +597,7 @@ export const ENTITIES = {
     singular: "Reason",
     description: "Checklist points in the Why Choose section and service pages.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "text", label: "Reason" },
@@ -610,6 +618,7 @@ export const ENTITIES = {
     singular: "AMC Plan",
     description: "Annual maintenance contract cards on the AMC Plans page.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "name", label: "Plan" },
@@ -636,6 +645,7 @@ export const ENTITIES = {
     singular: "AMC Benefit",
     description: "Benefit tiles explaining why customers take an AMC.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "title", label: "Benefit" },
@@ -659,6 +669,7 @@ export const ENTITIES = {
     singular: "AMC Perk",
     description: "Two-line perk labels used in the homepage AMC banner.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "label_1", label: "Line 1" },
@@ -737,6 +748,7 @@ export const ENTITIES = {
     singular: "Process Step",
     description: "How a service visit works — booking, visit, diagnosis, fix.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "image_url", label: "", type: "image" },
@@ -762,6 +774,7 @@ export const ENTITIES = {
     singular: "Symptom",
     description: "Trouble signs shown in the symptoms grid.",
     orderBy: { column: "sort_order", ascending: true },
+    adminOrderBy: newestAdminOrder,
     reorder: true,
     columns: [
       { field: "image_url", label: "", type: "image" },

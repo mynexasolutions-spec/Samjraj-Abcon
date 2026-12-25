@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import ImageKit from "@imagekit/nodejs";
+import ImageKit, { toFile } from "@imagekit/nodejs";
 import { getAdminUser } from "@/lib/auth";
 import { imagekit } from "@/lib/supabase/config";
 
@@ -118,9 +118,10 @@ export async function POST(request) {
   const fileName = `${Date.now()}-${safeName}`;
 
   try {
+    const bytes = Buffer.from(await file.arrayBuffer());
     const client = new ImageKit({ privateKey: imagekit.privateKey });
     const uploaded = await client.files.upload({
-      file,
+      file: await toFile(bytes, fileName),
       fileName,
       folder: "/samraj-ac-service",
       useUniqueFileName: true,

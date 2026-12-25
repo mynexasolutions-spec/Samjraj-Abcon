@@ -10,8 +10,9 @@ export async function getEntityRows(entity) {
   try {
     let query = sb.from(entity.table).select("*");
     if (entity.singleton) query = query.eq("id", 1).limit(1);
-    if (entity.orderBy) {
-      query = query.order(entity.orderBy.column, { ascending: entity.orderBy.ascending !== false });
+    const orderBy = entity.adminOrderBy || entity.orderBy;
+    if (orderBy) {
+      query = query.order(orderBy.column, { ascending: orderBy.ascending !== false });
     }
     const { data, error } = await query;
     if (error) return { rows: [], error: error.message };

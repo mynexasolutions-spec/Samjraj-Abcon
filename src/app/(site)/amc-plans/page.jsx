@@ -63,11 +63,13 @@ export default async function AmcPage() {
       <section className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <SectionTitle title="Why Take an" highlight="AMC?" subtitle="A little care every few months saves a lot of money later." />
         <ul className="mx-auto mt-10 grid max-w-[1240px] gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {benefits.map(({ id, icon, title, text }, i) => {
+          {benefits
+            .filter((benefit, index, list) => list.findIndex((candidate) => candidate.title === benefit.title && candidate.text === benefit.text) === index)
+            .map(({ id, icon, title, text }, i) => {
             const Icon = icons[icon] || icons.snow;
             const st = benefitStyles[i % benefitStyles.length];
             return (
-              <li key={id || title} className={`group flex items-center gap-4 rounded-2xl bg-gradient-to-br p-5 shadow-card ring-1 ring-brand-100 transition hover:-translate-y-1 hover:shadow-soft ${st.card}`}>
+              <li key={id || title} className={`group flex flex-col items-center gap-4 rounded-2xl bg-gradient-to-br p-5 text-center shadow-card ring-1 ring-brand-100 transition hover:-translate-y-1 hover:shadow-soft sm:flex-row sm:items-start sm:text-left ${st.card}`}>
                 <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-sm transition group-hover:scale-105 ${st.tile}`}>
                   <Icon className={`h-8 w-8 ${st.icon}`} strokeWidth={1.9} aria-hidden="true" />
                 </span>
@@ -77,7 +79,7 @@ export default async function AmcPage() {
                 </div>
               </li>
             );
-          })}
+            })}
         </ul>
       </section>
 
@@ -124,7 +126,7 @@ export default async function AmcPage() {
                   href={getWhatsappLink(site, `${amcMessage} Plan: ${plan.name}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`shine mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold transition hover:brightness-110 ${
+                  className={`shine mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold transition hover:brightness-110 sm:w-auto ${
                     plan.popular ? "bg-gradient-to-r from-brand-800 to-brand-600 text-white shadow-soft" : "bg-white text-brand-800"
                   }`}
                 >
@@ -147,16 +149,16 @@ export default async function AmcPage() {
           <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             Whether it&apos;s one split AC at home or many units in an office or shop, we make a plan that fits your ACs and your schedule. Our team visits on time, keeps a record of each service and tells you early if any part needs attention.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={getWhatsappLink(site, amcMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="shine inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-800 to-brand-600 px-6 py-3 text-sm font-extrabold text-white shadow-soft"
+              className="shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-800 to-brand-600 px-6 py-3 text-sm font-extrabold text-white shadow-soft"
             >
               <WhatsAppIcon className="h-5 w-5" /> Enquire for AMC
             </a>
-            <a href={telLink} className="inline-flex items-center gap-2 rounded-full border-2 border-brand-700 px-6 py-[10px] text-sm font-extrabold text-brand-800 hover:bg-brand-50">
+            <a href={telLink} className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-700 px-6 py-[10px] text-sm font-extrabold text-brand-800 hover:bg-brand-50">
               <Phone className="h-4 w-4" fill="currentColor" aria-hidden="true" /> Call Now
             </a>
           </div>

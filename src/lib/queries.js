@@ -4,6 +4,15 @@ import * as D from "./defaults";
 import * as M from "./mappers";
 
 const bySort = (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
+const uniqueBy = (items, key) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    const value = key(item);
+    if (seen.has(value)) return false;
+    seen.add(value);
+    return true;
+  });
+};
 
 const defaultSite = () => M.mapSettings(D.defaultSettings, D.defaultSocialLinks);
 
@@ -100,7 +109,9 @@ export const getAmcPlans = cache(async () => {
   if (sb) {
     try {
       const { data, error } = await sb.from("amc_plans").select("*").eq("is_active", true).order("sort_order");
-      if (!error) return (data || []).map(M.mapAmcPlan).sort(bySort);
+      if (!error) {
+        return uniqueBy((data || []).map(M.mapAmcPlan), (plan) => JSON.stringify([plan.name, plan.forWhom, plan.visits, plan.features])).sort(bySort);
+      }
     } catch {}
   }
   return D.defaultAmcPlans.map(M.mapAmcPlan).sort(bySort);
@@ -111,7 +122,9 @@ export const getAmcBenefits = cache(async () => {
   if (sb) {
     try {
       const { data, error } = await sb.from("amc_benefits").select("*").eq("is_active", true).order("sort_order");
-      if (!error) return (data || []).map(M.mapAmcBenefit).sort(bySort);
+      if (!error) {
+        return uniqueBy((data || []).map(M.mapAmcBenefit), (benefit) => JSON.stringify([benefit.title, benefit.text])).sort(bySort);
+      }
     } catch {}
   }
   return D.defaultAmcBenefits.map(M.mapAmcBenefit).sort(bySort);
@@ -122,7 +135,9 @@ export const getAmcPerks = cache(async () => {
   if (sb) {
     try {
       const { data, error } = await sb.from("amc_perks").select("*").eq("is_active", true).order("sort_order");
-      if (!error) return (data || []).map(M.mapAmcPerk).sort(bySort);
+      if (!error) {
+        return uniqueBy((data || []).map(M.mapAmcPerk), (perk) => JSON.stringify(perk.label)).sort(bySort);
+      }
     } catch {}
   }
   return D.defaultAmcPerks.map(M.mapAmcPerk).sort(bySort);

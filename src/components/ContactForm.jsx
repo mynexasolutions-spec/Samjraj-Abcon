@@ -46,6 +46,7 @@ export default function ContactForm({ services = [] }) {
   async function onSubmit(e) {
     e.preventDefault();
     if (submitting) return;
+    const form = e.currentTarget;
     setStatus(null);
     const data = new FormData(e.currentTarget);
     const name = clean(String(data.get("name") ?? ""), limits.name);
@@ -82,6 +83,8 @@ export default function ContactForm({ services = [] }) {
     }
 
     if (saved) {
+      form.reset();
+      setErrors({});
       setStatus({
         type: "success",
         message: "Your enquiry has been sent successfully. Our booking team will contact you shortly.",

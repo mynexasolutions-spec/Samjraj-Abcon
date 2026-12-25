@@ -29,7 +29,7 @@ export default function AmcBanner({ perks = [], section, site }) {
         <span aria-hidden="true" className="relative hidden h-28 w-px bg-white/30 lg:block" />
 
         <div className="relative flex flex-col items-center gap-6">
-          <ul className="flex w-full max-w-sm justify-around gap-4">
+          <ul className="grid w-full max-w-sm grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4 sm:gap-4">
             {perks.map((p) => {
               const Icon = icons[p.icon] || icons.gear;
               return (
