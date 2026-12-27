@@ -228,6 +228,7 @@ export const defaultServices = staticServices.map((s, i) => {
     card_image_file_id: null,
     card_cutout: Boolean(card.cutout),
     card_icon_in_image: Boolean(card.iconInImage),
+    service_area_text: "Bandra West & nearby",
     hero_image_url: s.hero || null,
     hero_image_alt: `${s.title} - Samraj AC Service technician at work`,
     hero_image_file_id: null,

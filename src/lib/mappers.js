@@ -66,6 +66,7 @@ export const mapService = (r, faqRows = []) => ({
     cutout: Boolean(r.card_cutout),
     iconInImage: Boolean(r.card_icon_in_image),
   },
+  serviceAreaText: r.service_area_text || "Bandra West & nearby",
   heroImage: { src: r.hero_image_url || r.card_image_url || "", alt: r.hero_image_alt || r.title },
   heroAspect: r.hero_aspect || "aspect-[4/3]",
   heroPosition: r.hero_position || "object-center",

@@ -288,6 +288,7 @@ create table if not exists public.services (
   card_image_file_id text,
   card_cutout boolean not null default false,
   card_icon_in_image boolean not null default false,
+  service_area_text text,
   hero_image_url text,
   hero_image_alt text,
   hero_image_file_id text,

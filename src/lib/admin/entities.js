@@ -265,6 +265,7 @@ export const ENTITIES = {
       f("card_image_alt", "Card image alt text", "text", { max: 240, section: "Images" }),
       bool("card_cutout", "Card image is a cut-out PNG", { default: false, section: "Images" }),
       bool("card_icon_in_image", "Icon is already in the card image", { default: false, section: "Images" }),
+      f("service_area_text", "Service area text", "text", { max: 120, section: "Images", help: "Shown below Same-Day Visit on the service image overlay." }),
       f("hero_image_url", "Hero image", "image", { section: "Images" }),
       f("hero_image_file_id", "Hero image file ID", "hidden", { section: "Images" }),
       f("hero_image_alt", "Hero image alt text", "text", { max: 240, section: "Images" }),
