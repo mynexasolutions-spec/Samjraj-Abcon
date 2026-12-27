@@ -124,7 +124,7 @@ export default function Footer({ site, services = [] }) {
           <div className="self-center">
             <Heading>Service Areas</Heading>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {[site.address?.area, ...(site.nearbyAreas || []), "& Nearby Areas, Mumbai"].filter(Boolean).map((area) => (
+              {[...new Set([site.address?.area, ...(site.nearbyAreas || []), "& Nearby Areas, Mumbai"].filter(Boolean))].map((area) => (
                 <li key={area} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15">
                   <MapPin className="h-3.5 w-3.5 text-brand-300" aria-hidden="true" /> {area}
                 </li>

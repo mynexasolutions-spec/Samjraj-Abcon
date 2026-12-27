@@ -8,8 +8,6 @@ import { getServices, getSiteConfig } from "@/lib/queries";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   getFullAddress,
-  getMapEmbedUrl,
-  getMapsUrl,
   getMessage,
   getPhones,
   getServiceAreas,
@@ -27,10 +25,8 @@ export default async function ContactPage() {
   const [site, services] = await Promise.all([getSiteConfig(), getServices()]);
   const phones = getPhones(site);
   const fullAddress = getFullAddress(site);
-  const mapsUrl = getMapsUrl(site);
-  const mapEmbedUrl = getMapEmbedUrl(site);
   const whatsappUrl = getWhatsappLink(site, getMessage(site, "book"));
-  const areas = getServiceAreas(site);
+  const areas = [...new Set(getServiceAreas(site))];
 
   const cards = [
     {
@@ -62,11 +58,8 @@ export default async function ContactPage() {
     },
     {
       icon: MapPin,
-      title: "Visit Us",
+      title: "Address",
       value: fullAddress,
-      hint: "Open in Maps",
-      href: mapsUrl,
-      external: true,
       badge: "from-rose-500 to-red-700",
       glow: "from-rose-300 to-orange-200",
     },
@@ -80,7 +73,7 @@ export default async function ContactPage() {
       <section className="relative z-20 mx-auto max-w-[1360px] px-4 pb-12 pt-4 sm:px-6 sm:pb-16 lg:-mt-20 lg:px-8 lg:pt-0">
         <ul className="mx-auto grid max-w-[1240px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, value, numbers, hint, href, external, badge, glow }) => {
-            const Card = numbers ? "div" : "a";
+            const Card = numbers || !href ? "div" : "a";
             return (
               <li key={title}>
                 <Card
@@ -105,9 +98,11 @@ export default async function ContactPage() {
                         ))
                       : value}
                   </p>
-                  <span className="relative mt-4 inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700 ring-1 ring-brand-100 transition group-hover:bg-brand-700 group-hover:text-white">
-                    {hint}
-                  </span>
+                  {hint && (
+                    <span className="relative mt-4 inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-extrabold text-brand-700 ring-1 ring-brand-100 transition group-hover:bg-brand-700 group-hover:text-white">
+                      {hint}
+                    </span>
+                  )}
                 </Card>
               </li>
             );
@@ -208,36 +203,6 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-4 pb-12 pt-6 sm:px-6 sm:pb-16 lg:px-8">
-        <div className="relative mx-auto h-[420px] max-w-[1240px] overflow-hidden rounded-[28px] shadow-soft ring-1 ring-brand-100">
-          <iframe
-            title={`Map: ${site.name}, ${site.address.area}`}
-            src={mapEmbedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 h-full w-full border-0"
-          />
-          <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 p-4 shadow-[0_20px_40px_-15px_rgb(10_42_107/0.5)] ring-1 ring-brand-100 backdrop-blur sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-sm sm:p-5">
-            <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-soft">
-                <MapPin className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-heading text-base font-extrabold text-ink">{site.name}</p>
-                <p className="mt-0.5 text-sm leading-snug text-muted">{fullAddress}</p>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex rounded-full bg-brand-700 px-4 py-1.5 text-sm font-extrabold text-white transition hover:bg-brand-800"
-                >
-                  Get Directions
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
