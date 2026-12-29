@@ -12,6 +12,8 @@ at a time:
 1. `supabase/migrations/0001_schema.sql`
 2. `supabase/migrations/0002_seed_content.sql`
 3. `supabase/migrations/0003_admin_enhancements.sql`
+4. `supabase/migrations/0004_service_area_text.sql`
+5. `supabase/migrations/0005_kurla_contact_details.sql`
 
 `0002_seed_content.sql` depends on every table created by `0001_schema.sql`.
 Running `0002` by itself produces errors such as `relation ... does not exist`.

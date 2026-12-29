@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-28T16:07:07.521Z",
+        "reason": "Reviewed: this rule marks blog blockquotes, not cards; the border distinguishes quoted text."
+      }
+    ]
+  }
+}

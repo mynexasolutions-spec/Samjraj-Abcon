@@ -7,7 +7,7 @@ import { getTelLink, getWhatsappLink, getMessage } from "@/lib/site-utils";
 const trust = [
   { icon: Zap, lines: ["Quick", "Response"] },
   { icon: ShieldCheck, lines: ["Verified", "Technicians"] },
-  { icon: MapPin, lines: ["Local Service", "Bandra West & Nearby"] },
+  { icon: MapPin, lines: ["Local Service", "Kurla West, Mumbai & Nearby"] },
 ];
 
 export default async function ContactHero() {
@@ -66,7 +66,7 @@ export default async function ContactHero() {
           </h1>
 
           <p className="anim-rise [--delay:0.2s] mt-2.5 max-w-lg text-[0.95rem] leading-snug text-ink/85 sm:text-lg lg:mt-6 lg:leading-normal">
-            {banner?.description || "Call, WhatsApp or email us — a technician can reach your doorstep the same day in Bandra West and nearby areas."}
+            {banner?.description || "Call, WhatsApp or email us — a technician can reach your doorstep the same day in Kurla West, Mumbai and nearby areas."}
           </p>
 
           <div className="anim-rise [--delay:0.3s] mt-3 flex gap-2.5 sm:gap-4 lg:mt-7">

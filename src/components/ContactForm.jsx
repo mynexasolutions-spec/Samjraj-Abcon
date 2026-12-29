@@ -218,7 +218,7 @@ export default function ContactForm({ services = [] }) {
                 name="area"
                 autoComplete="street-address"
                 maxLength={limits.area}
-                placeholder="e.g. Pali Hill, Bandra West"
+                placeholder="e.g. Kurla West, Mumbai"
                 className={field}
               />
             </div>

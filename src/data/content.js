@@ -4,7 +4,7 @@ export const highlights = [
   { icon: "zap", title: "Same-Day", text: "Service" },
   { icon: "shield", title: "Trained &", text: "Experienced Technicians" },
   { icon: "award", title: "All Major", text: "Brands" },
-  { icon: "pin", title: "Bandra West", text: "& Nearby Areas" },
+  { icon: "pin", title: "Kurla West", text: "& Nearby Areas" },
 ];
 
 // Services live in data/services.js
@@ -56,7 +56,7 @@ export const amcBenefits = [
 export const values = [
   { icon: "shield", title: "Honest Pricing", text: "We explain the problem and the cost before starting any work." },
   { icon: "award", title: "Skilled Technicians", text: "Trained on all major brands, split & window, inverter & non-inverter." },
-  { icon: "zap", title: "Quick Response", text: "Same-day visits across Bandra West and nearby areas." },
+  { icon: "zap", title: "Quick Response", text: "Same-day visits across Kurla West, Mumbai and nearby areas." },
   { icon: "tools", title: "Genuine Parts", text: "Quality spares and a neat, clean finish on every job." },
 ];
 
@@ -92,9 +92,9 @@ export const moreFaqs = {
     },
     {
       q: "Kaun-kaun se areas cover karte hain?",
-      a: "Mumbai mein Bandra West & East (Pali Hill, Carter Road, Linking Road, Hill Road, Turner Road, Bandstand, Bandra Reclamation, Kalanagar), BKC, Mahim Station, Khar Station, Matunga, Dharavi aur aas-paas ke areas.",
+      a: "Kurla West, Mumbai aur aas-paas ke areas.",
       qEn: "Which areas do you cover?",
-      aEn: "Bandra West & East (Pali Hill, Carter Road, Linking Road, Hill Road, Turner Road, Bandstand, Bandra Reclamation, Kalanagar), BKC, Mahim Station, Khar Station, Matunga, Dharavi and nearby areas in Mumbai.",
+      aEn: "Kurla West, Mumbai and nearby areas.",
     },
   ],
   "Pricing & Payment": [
@@ -122,9 +122,9 @@ export const faqs = [
   },
   {
     q: "Kya same-day AC service available hai?",
-    a: "Ji haan, hum Bandra West, Mumbai aur nearby areas mein fast aur same-day doorstep AC service provide karte hain.",
+    a: "Ji haan, hum Kurla West, Mumbai aur nearby areas mein fast aur same-day doorstep AC service provide karte hain.",
     qEn: "Is same-day AC service available?",
-    aEn: "Yes, we provide fast, same-day doorstep AC service in Bandra West, Mumbai and nearby areas.",
+    aEn: "Yes, we provide fast, same-day doorstep AC service in Kurla West, Mumbai and nearby areas.",
   },
   {
     q: "Aap kaun-kaun si AC services dete hain?",

@@ -487,9 +487,9 @@ export const services = [
       },
       {
         q: "Kaun se areas mein same-day service hai?",
-        a: "Bandra West, Bandra East, BKC, Khar aur aas-paas ke areas mein.",
+        a: "Kurla West, Mumbai aur aas-paas ke areas mein.",
         qEn: "Which areas get same-day service?",
-        aEn: "Bandra West, Bandra East, BKC, Khar and nearby areas.",
+        aEn: "Kurla West, Mumbai and nearby areas.",
       },
       {
         q: "Technician aane tak kya karein?",

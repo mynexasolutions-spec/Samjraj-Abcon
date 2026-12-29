@@ -46,13 +46,13 @@ export async function buildPageMetadata(pageKey, { site, path = "/", type = "web
 }
 
 export function buildServiceMetadata(service, site) {
-  const title = service.seo?.title || `${service.title} in Bandra West, Mumbai`;
+  const title = service.seo?.title || `${service.title} in Kurla West, Mumbai`;
   const description =
     service.seo?.description ||
-    `${service.tagline} Same-day service for all brands in Bandra, Khar & Mahim. Call ${site.phone}.`;
+    `${service.tagline} Same-day service for all brands in Kurla West, Mumbai. Call ${site.phone}.`;
   const keywords = service.seo?.keywords?.length
     ? service.seo.keywords
-    : [service.title, `${service.title} Bandra West`, `${service.title} Mumbai`, "Samraj AC Service"];
+    : [service.title, `${service.title} Kurla West`, `${service.title} Mumbai`, "Samraj AC Service"];
   const path = `/services/${service.slug}`;
   const canonical = absoluteUrl(site, path);
   const image = absoluteUrl(site, service.seo?.ogImage || service.heroImage?.src || "/opengraph-image.jpg");

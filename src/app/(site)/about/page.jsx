@@ -64,7 +64,7 @@ export default async function AboutPage() {
             <p className="font-heading text-sm font-extrabold leading-tight text-ink">
               Same-Day Service
               <br />
-              <span className="font-semibold text-muted">Bandra West &amp; nearby</span>
+              <span className="font-semibold text-muted">Kurla West, Mumbai &amp; nearby</span>
             </p>
           </div>
           <div className="absolute right-3 top-7 hidden items-center gap-2 rounded-full bg-gradient-to-r from-brand-800 to-brand-600 px-4 py-2 text-sm font-extrabold text-white shadow-soft sm:flex">

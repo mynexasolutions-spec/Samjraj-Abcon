@@ -29,7 +29,7 @@ export default async function GalleryPage() {
         badge={banner?.badge || "Our Work"}
         title={banner?.title || "AC Service"}
         highlight={banner?.highlight || "Gallery"}
-        text={banner?.description || "Photos and videos from real service visits — jet cleaning, gas filling, PCB repair, installation and AMC across Bandra and nearby areas."}
+        text={banner?.description || "Photos and videos from real service visits — jet cleaning, gas filling, PCB repair, installation and AMC across Kurla West, Mumbai and nearby areas."}
         image={banner?.image?.src || "/images/pages/jet-cleaning-setup.webp"}
         alt={banner?.image?.alt || "Samraj AC Service technician doing AC jet cleaning"}
         bookLabel={banner?.primaryCtaLabel || "Book a Visit"}

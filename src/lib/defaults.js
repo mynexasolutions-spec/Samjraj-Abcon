@@ -21,7 +21,7 @@ export const defaultSettings = {
   short_name: staticSite.shortName,
   tagline: staticSite.tagline,
   description:
-    "AC service, repair & installation for all brands in Bandra, Khar & Mahim, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 7081129816.",
+    "AC service, repair & installation for all brands in Kurla West, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 9326479125.",
   phone: staticSite.phone,
   phone2: staticSite.phone2,
   whatsapp: staticSite.whatsapp,
@@ -68,7 +68,7 @@ export const defaultHeroBanners = [
   {
     id: 2, placement: "about", badge: "About Us", badge_icon: null,
     title: "Your Trusted\nAC Service Partner\nin", highlight: "Mumbai",
-    description: "A local AC service team from Bandra West, Mumbai — keeping homes, offices and shops cool with honest, on-time service.",
+    description: "A local AC service team from Kurla West, Mumbai — keeping homes, offices and shops cool with honest, on-time service.",
     image_url: "/images/pages/about-banner.webp", image_alt: "Split AC blowing cool air in a bright living room",
     mobile_image_url: null, mobile_image_alt: null, primary_cta_label: "Book AC Service", primary_cta_href: null,
     secondary_cta_label: "Call Now", secondary_cta_href: null, is_active: true, sort_order: 2,
@@ -76,7 +76,7 @@ export const defaultHeroBanners = [
   {
     id: 3, placement: "services", badge: "All Brands · Split & Window AC", badge_icon: null,
     title: "Our AC", highlight: "Services",
-    description: "From a quick jet cleaning to PCB repair and new installation — trained technicians at your doorstep in Bandra West and nearby areas.",
+    description: "From a quick jet cleaning to PCB repair and new installation — trained technicians at your doorstep in Kurla West, Mumbai and nearby areas.",
     image_url: "/images/pages/services-banner.webp", image_alt: "Split AC cooling a bright living room",
     mobile_image_url: null, mobile_image_alt: null, primary_cta_label: "Book Now", primary_cta_href: null,
     secondary_cta_label: "Call Now", secondary_cta_href: null, is_active: true, sort_order: 3,
@@ -84,7 +84,7 @@ export const defaultHeroBanners = [
   {
     id: 4, placement: "contact", badge: "We're Here to Help", badge_icon: null,
     title: "Contact", highlight: "Us",
-    description: "Call, WhatsApp or email us — a technician can reach your doorstep the same day in Bandra West and nearby areas.",
+    description: "Call, WhatsApp or email us — a technician can reach your doorstep the same day in Kurla West, Mumbai and nearby areas.",
     image_url: "/images/pages/contact-technician-v2.webp", image_alt: "Samraj AC Service technician ringing a doorbell for an AC service visit",
     mobile_image_url: null, mobile_image_alt: null, primary_cta_label: "Book Now", primary_cta_href: null,
     secondary_cta_label: "Call Now", secondary_cta_href: null, is_active: true, sort_order: 4,
@@ -108,7 +108,7 @@ export const defaultHeroBanners = [
   {
     id: 7, placement: "gallery", badge: "Our Work", badge_icon: null,
     title: "Service", highlight: "Gallery",
-    description: "Real photos and videos from AC service jobs across Bandra and nearby areas.",
+    description: "Real photos and videos from AC service jobs across Kurla West, Mumbai and nearby areas.",
     image_url: "/images/pages/commercial.webp", image_alt: "Technician servicing a rooftop VRV AC system",
     mobile_image_url: null, mobile_image_alt: null, primary_cta_label: "Book AC Service", primary_cta_href: null,
     secondary_cta_label: "Call Now", secondary_cta_href: null, is_active: true, sort_order: 7,
@@ -132,7 +132,7 @@ export const defaultSections = [
   { id: 6, section_key: "testimonials", label: "Testimonials", is_visible: true, eyebrow: null, title: "What Our", highlight: "Customers Say", subtitle: "Real feedback from homes and offices we serve.", sort_order: 6 },
   { id: 7, section_key: "amc_banner", label: "AMC Banner", is_visible: true, eyebrow: null, title: "Annual Maintenance", highlight: "Contract (AMC)", subtitle: "Keep your AC in top condition all year round with our affordable AMC plans.", sort_order: 7 },
   { id: 8, section_key: "faqs", label: "Home FAQs", is_visible: true, eyebrow: null, title: "Frequently Asked", highlight: "Questions", subtitle: "Quick answers to common queries.", sort_order: 8 },
-  { id: 9, section_key: "book_cta", label: "Book CTA Band", is_visible: true, eyebrow: null, title: "Book Your AC Service Today!", highlight: null, subtitle: "Fast, Reliable & Professional AC Service\nin Bandra West, Mumbai and Nearby Areas.", sort_order: 9 },
+  { id: 9, section_key: "book_cta", label: "Book CTA Band", is_visible: true, eyebrow: null, title: "Book Your AC Service Today!", highlight: null, subtitle: "Fast, Reliable & Professional AC Service\nin Kurla West, Mumbai and Nearby Areas.", sort_order: 9 },
   { id: 10, section_key: "contact", label: "Contact & Map", is_visible: true, eyebrow: null, title: "Get in Touch", highlight: null, subtitle: null, sort_order: 10 },
 ];
 
@@ -174,7 +174,7 @@ export const defaultAboutContent = {
   story_eyebrow: "Our Story",
   story_title: "Cooling Mumbai,",
   story_highlight: "One AC at a Time",
-  story_p1: `${staticSite.name} provides doorstep AC service, repair, installation and maintenance across Bandra West and nearby areas. We work on split and window ACs of every major brand — Voltas, LG, Samsung, Daikin, Hitachi, Carrier, Blue Star and more.`,
+  story_p1: `${staticSite.name} provides doorstep AC service, repair, installation and maintenance across Kurla West, Mumbai and nearby areas. We work on split and window ACs of every major brand — Voltas, LG, Samsung, Daikin, Hitachi, Carrier, Blue Star and more.`,
   story_p2: "Our promise is simple: leave your AC cooling like new, and leave you with no surprises.",
   story_promise: "Our promise is simple: leave your AC cooling like new, and leave you with no surprises.",
   story_image_url: "/images/pages/contact-technician-v2.webp",
@@ -186,8 +186,8 @@ export const defaultAboutContent = {
   areas_title: "AC Services",
   areas_highlight: "Near You",
   areas_subtitle: "What we do and where we do it.",
-  areas_intro_1: `${staticSite.name} offers fast, reliable, and affordable doorstep AC repair and maintenance across Bandra West, Bandra East, Khar, Santacruz, and Mahim. Our expert technicians specialize in Split AC Foam Jet Service, Window AC repair, Cassette AC maintenance, AC gas refilling (R32, R410A, R22), water leakage fixes, PCB repair, and new AC installation.`,
-  areas_intro_2: `Whether you need home AC servicing near Pali Hill, Linking Road, Carter Road, Khar West, Santacruz West, or commercial office AC service in BKC and Mahim, we provide same-day service with genuine spare parts. Call ${staticSite.name} today for quick cooling solutions!`,
+  areas_intro_1: `${staticSite.name} offers fast, reliable, and affordable doorstep AC repair and maintenance across Kurla West, Mumbai and nearby areas. Our expert technicians specialize in Split AC Foam Jet Service, Window AC repair, Cassette AC maintenance, AC gas refilling (R32, R410A, R22), water leakage fixes, PCB repair, and new AC installation.`,
+  areas_intro_2: `Whether you need home or commercial office AC service in Kurla West, Mumbai, we provide same-day service with genuine spare parts. Call ${staticSite.name} today for quick cooling solutions!`,
 };
 
 export const defaultAboutValues = staticValues.map((v, i) => ({
@@ -228,7 +228,7 @@ export const defaultServices = staticServices.map((s, i) => {
     card_image_file_id: null,
     card_cutout: Boolean(card.cutout),
     card_icon_in_image: Boolean(card.iconInImage),
-    service_area_text: "Bandra West & nearby",
+    service_area_text: "Kurla West, Mumbai & nearby",
     hero_image_url: s.hero || null,
     hero_image_alt: `${s.title} - Samraj AC Service technician at work`,
     hero_image_file_id: null,
@@ -324,10 +324,10 @@ export const defaultGalleryItems = [
 }));
 
 const defaultSeoDescription =
-  "AC service, repair & installation for all brands in Bandra, Khar & Mahim, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 7081129816.";
+  "AC service, repair & installation for all brands in Kurla West, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 9326479125.";
 const defaultSeoKeywords = [
-  "Samraj AC Service", "AC service Bandra West", "AC repair Mumbai", "AC installation Mumbai",
-  "AC gas filling Bandra", "AC jet cleaning Mumbai", "AC AMC Mumbai", "split AC service", "window AC repair",
+  "Samraj AC Service", "AC service Kurla West", "AC repair Mumbai", "AC installation Mumbai",
+  "AC gas filling Kurla West", "AC jet cleaning Mumbai", "AC AMC Mumbai", "split AC service", "window AC repair",
   ...staticSite.nearbyAreas.map((a) => `AC service ${a}`),
 ];
 const ogImage = "/opengraph-image.jpg";
@@ -341,14 +341,14 @@ const seoRow = (page_key, page_label, path, meta_title, meta_description, keywor
 });
 
 export const defaultSeoRows = [
-  seoRow("home", "Home", "/", "Samraj AC Service | AC Repair in Bandra, Mumbai", defaultSeoDescription, defaultSeoKeywords, { canonical_url: "/", title_absolute: true }),
-  seoRow("about", "About Us", "/about", "About Us – AC Service in Bandra, Khar & Mahim", "AC cleaning, gas filling, repair, installation, shifting & AMC for all brands in Bandra, Khar, Santacruz, Mahim and Dadar, Mumbai.", ["About Samraj AC Service", "AC service Bandra West", "AC repair Mumbai", "AC technician Bandra"]),
-  seoRow("amc-plans", "AMC Plans", "/amc-plans", "AC AMC Plans – Annual Maintenance Contract", "AC annual maintenance contracts (AMC) for homes, offices and shops in Bandra, Mumbai: scheduled servicing and priority breakdown visits.", ["AC AMC plans Mumbai", "Annual maintenance contract AC Bandra", "AC service contract Mumbai"]),
-  seoRow("contact", "Contact", "/contact", "Contact Us – Book AC Service", `Call ${staticSite.phone} or WhatsApp to book AC service, repair or installation in Bandra, Mumbai. 33, Bazar Rd, Bandra West 400050.`, ["Contact Samraj AC Service", "Book AC service Bandra", "AC repair phone number Mumbai"]),
-  seoRow("faqs", "FAQs", "/faqs", "AC Service FAQs", "Answers about AC service, gas filling, repair, installation, AMC plans, booking and pricing in Bandra West, Mumbai.", ["AC service FAQs", "AC gas filling questions", "AC AMC questions Mumbai"]),
-  seoRow("services", "Services", "/services", "AC Services in Bandra West, Mumbai", "AC cleaning, gas filling, repair, installation, VRV/ductable and cassette AC service for all brands in Bandra & BKC, Mumbai. Same-day visits.", ["AC services Bandra West", "AC repair services Mumbai", "VRV VRF AC service Mumbai", "Cassette AC service Mumbai"]),
-  seoRow("gallery", "Gallery", "/gallery", "AC Service Gallery – Photos & Videos", "Photos and videos of AC jet cleaning, gas filling, PCB repair, installation and AMC work by Samraj AC Service in Bandra, Mumbai.", ["AC service gallery", "AC repair photos Bandra", "AC cleaning video Mumbai"]),
-  seoRow("blog", "Blog", "/blog", "AC Care Blog & Tips", "Practical AC care tips, maintenance guides and repair advice from Samraj AC Service in Bandra, Mumbai.", ["AC maintenance tips", "AC repair guide", "AC service blog Mumbai"]),
+  seoRow("home", "Home", "/", "Samraj AC Service | AC Repair in Kurla West, Mumbai", defaultSeoDescription, defaultSeoKeywords, { canonical_url: "/", title_absolute: true }),
+  seoRow("about", "About Us", "/about", "About Us – AC Service in Kurla West, Mumbai", "AC cleaning, gas filling, repair, installation, shifting & AMC for all brands in Kurla West, Mumbai.", ["About Samraj AC Service", "AC service Kurla West", "AC repair Mumbai", "AC technician Kurla West"]),
+  seoRow("amc-plans", "AMC Plans", "/amc-plans", "AC AMC Plans – Annual Maintenance Contract", "AC annual maintenance contracts (AMC) for homes, offices and shops in Kurla West, Mumbai: scheduled servicing and priority breakdown visits.", ["AC AMC plans Mumbai", "Annual maintenance contract AC Kurla West", "AC service contract Mumbai"]),
+  seoRow("contact", "Contact", "/contact", "Contact Us – Book AC Service", `Call ${staticSite.phone} or WhatsApp to book AC service, repair or installation in Kurla West, Mumbai.`, ["Contact Samraj AC Service", "Book AC service Kurla West", "AC repair phone number Mumbai"]),
+  seoRow("faqs", "FAQs", "/faqs", "AC Service FAQs", "Answers about AC service, gas filling, repair, installation, AMC plans, booking and pricing in Kurla West, Mumbai.", ["AC service FAQs", "AC gas filling questions", "AC AMC questions Mumbai"]),
+  seoRow("services", "Services", "/services", "AC Services in Kurla West, Mumbai", "AC cleaning, gas filling, repair, installation, VRV/ductable and cassette AC service for all brands in Kurla West, Mumbai. Same-day visits.", ["AC services Kurla West", "AC repair services Mumbai", "VRV VRF AC service Mumbai", "Cassette AC service Mumbai"]),
+  seoRow("gallery", "Gallery", "/gallery", "AC Service Gallery – Photos & Videos", "Photos and videos of AC jet cleaning, gas filling, PCB repair, installation and AMC work by Samraj AC Service in Kurla West, Mumbai.", ["AC service gallery", "AC repair photos Kurla West", "AC cleaning video Mumbai"]),
+  seoRow("blog", "Blog", "/blog", "AC Care Blog & Tips", "Practical AC care tips, maintenance guides and repair advice from Samraj AC Service in Kurla West, Mumbai.", ["AC maintenance tips", "AC repair guide", "AC service blog Mumbai"]),
 ].map((r, i) => ({ ...r, id: i + 1 }));
 
 export const defaultSeoByKey = Object.fromEntries(defaultSeoRows.map((r) => [r.page_key, r]));

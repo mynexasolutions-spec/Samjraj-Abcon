@@ -17,7 +17,7 @@ export default async function BookCta() {
             {section?.title || "Book Your AC Service Today!"}
           </h2>
           <p className="mt-1 text-sm text-ink/85 sm:text-base">
-            {section?.subtitle || "Fast, Reliable & Professional AC Service in Bandra West, Mumbai and Nearby Areas."}
+            {section?.subtitle || "Fast, Reliable & Professional AC Service in Kurla West, Mumbai and Nearby Areas."}
           </p>
         </div>
         <div className="flex flex-col gap-3">

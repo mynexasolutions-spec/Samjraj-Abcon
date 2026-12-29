@@ -116,7 +116,7 @@ export const ENTITIES = {
       f("address_state", "State", "text", { max: 80, section: "Address" }),
       f("address_pincode", "PIN code", "text", { max: 12, section: "Address" }),
 
-      f("nearby_areas", "Nearby areas", "lines", { section: "Service areas", help: "One area per line, e.g. Khar West." }),
+      f("nearby_areas", "Nearby areas", "lines", { section: "Service areas", help: "One area per line, e.g. Kurla West." }),
       f("locality_groups", "Locality groups (JSON)", "json", { section: "Service areas", rows: 6, help: "Array of { group, places[] } used in the footer and structured data." }),
 
       f("footer_copyright", "Footer copyright name", "text", { max: 160, section: "Footer" }),

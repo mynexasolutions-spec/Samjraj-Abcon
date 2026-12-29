@@ -6,15 +6,15 @@ export const baseUrl =
   site.url || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
 
 export const seo = {
-  title: "Samraj AC Service | AC Repair in Bandra, Mumbai",
+  title: "Samraj AC Service | AC Repair in Kurla West, Mumbai",
   description:
-    "AC service, repair & installation for all brands in Bandra, Khar & Mahim, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 7081129816.",
+    "AC service, repair & installation for all brands in Kurla West, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 9326479125.",
   keywords: [
     "Samraj AC Service",
-    "AC service Bandra West",
+    "AC service Kurla West",
     "AC repair Mumbai",
     "AC installation Mumbai",
-    "AC gas filling Bandra",
+    "AC gas filling Kurla West",
     "AC jet cleaning Mumbai",
     "AC AMC Mumbai",
     "split AC service",

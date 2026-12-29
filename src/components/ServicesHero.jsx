@@ -55,7 +55,7 @@ export default async function ServicesHero() {
             </h1>
 
             <p className="anim-rise [--delay:0.25s] mx-auto mt-2.5 max-w-lg text-center text-[0.95rem] leading-snug text-ink/85 sm:text-lg lg:mx-0 lg:mt-6 lg:text-left lg:leading-normal">
-              {banner?.description || "From a quick jet cleaning to PCB repair and new installation — trained technicians at your doorstep in Bandra West and nearby areas."}
+              {banner?.description || "From a quick jet cleaning to PCB repair and new installation — trained technicians at your doorstep in Kurla West, Mumbai and nearby areas."}
             </p>
 
             <div className="anim-rise [--delay:0.4s] mt-3 flex justify-center gap-2.5 sm:gap-4 lg:mt-7 lg:justify-start">

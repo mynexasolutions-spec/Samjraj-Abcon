@@ -52,7 +52,7 @@ export default async function AboutHero() {
           </h1>
 
           <p className="anim-rise [--delay:0.25s] mx-auto mt-2.5 max-w-lg text-center text-[0.95rem] leading-snug text-ink/85 sm:text-lg lg:mx-0 lg:mt-6 lg:text-left lg:leading-normal">
-            {banner?.description || "A local AC service team from Bandra West, Mumbai — keeping homes, offices and shops cool with honest, on-time service."}
+            {banner?.description || "A local AC service team from Kurla West, Mumbai — keeping homes, offices and shops cool with honest, on-time service."}
           </p>
 
           <div className="anim-rise [--delay:0.4s] mt-3 flex justify-center gap-2.5 sm:gap-4 lg:mt-7 lg:justify-start">
